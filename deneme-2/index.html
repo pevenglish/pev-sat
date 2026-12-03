@@ -323,12 +323,14 @@ function submitModule(auto){
   S.notice=auto?"Time ran out, so your answers for the previous module were submitted automatically.":null;
   save();render();
 }
+const CV={rwh:[[0,200],[17,420],[20,460],[25,500],[30,540],[35,580],[40,620],[45,670],[50,730],[52,760],[54,800]],rwe:[[0,200],[10,300],[20,390],[25,430],[30,470],[35,510],[40,560],[43,600]],mh:[[0,200],[14,430],[18,470],[24,540],[28,590],[32,640],[36,690],[40,740],[42,770],[44,800]],me:[[0,200],[10,330],[15,390],[20,440],[25,490],[30,540],[35,590]]};
+function curve(p,t){for(let i=1;i<p.length;i++)if(t<=p[i][0]){const a=p[i-1],c=p[i];return a[1]+(c[1]-a[1])*(t-a[0])/(c[0]-a[0])}return p[p.length-1][1]}
 function scaled(sec){
   const k1=sec==='rw'?'rw1':'m1',hard=S.route[sec]==='hard';
   const k2=(sec==='rw'?'rw2':'m2')+(hard?'h':'e');
   const a=(S.done[k1]||{c:0}).c,b=(S.done[k2]||{c:0}).c,t=a+b;
   let v;
-  if(sec==='rw')v=hard?260+t*10:200+t*7.4;else v=hard?220+t*13.2:200+t*9.5;
+  v=curve(CV[(sec==='rw'?'rw':'m')+(hard?'h':'e')],t);
   v=Math.max(200,Math.min(800,Math.round(v/10)*10));
   return {v,a,b,k1,k2,hard};
 }
