@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>SAT Vocabulary Sprint · PEV English</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d2433;--soft:#6b7280;--line:#e5e1d8;--navy:#1f3a5f;--gold:#e0a526;--ok:#1f9d63;--okbg:#e3f6ec;--bad:#d64545;--badbg:#fde8e8;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+header .brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);font-weight:600}
+header button{background:none;border:none;font-size:15px;color:var(--navy);font-weight:600;padding:6px 0;cursor:pointer}
+h1{font-size:28px;line-height:1.15;margin:4px 0 4px;color:var(--navy)}
+.sub{color:var(--soft);margin:0 0 20px;font-size:15px}
+.label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip:disabled{opacity:.4}
+.modes{display:grid;gap:10px;margin-top:4px}
+.mode{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:15px;cursor:pointer;width:100%;font:inherit;color:inherit}
+.mode:active{transform:scale(.98)}
+.mode .ic{font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:var(--bg);border-radius:12px;flex:none}
+.mode b{display:block;font-size:17px;margin-bottom:2px}
+.mode span{font-size:13.5px;color:var(--soft)}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);font-weight:600}
+.panel{background:var(--card);border-radius:var(--r);border:1.5px solid var(--line);padding:20px}
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--navy);color:#fff}
+.btn.ghost{background:var(--card);color:var(--navy);border:1.5px solid var(--line)}
+.row{display:flex;gap:10px;margin-top:14px}
+.row .btn{flex:1}
+/* flashcards */
+.flip{perspective:1000px;height:330px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.face.back{transform:rotateY(180deg);align-items:stretch;text-align:left;justify-content:flex-start;overflow:auto}
+.word{font-size:34px;font-weight:800;color:var(--navy)}
+.pos{font-size:14px;color:var(--soft);font-style:italic;margin-top:4px}
+.hint{font-size:13px;color:var(--soft);margin-top:22px}
+.back h3{margin:0 0 12px;font-size:24px;color:var(--navy)}
+.kv{margin-bottom:12px}
+.kv small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
+.kv div{font-size:16px}
+.ex{font-size:15px;line-height:1.45;background:var(--bg);border-radius:12px;padding:12px}
+.ex b{color:var(--navy)}
+.btn.no{background:var(--badbg);color:var(--bad)}
+.btn.yes{background:var(--okbg);color:var(--ok)}
+/* quiz */
+.stem{font-size:13px;color:var(--soft);font-weight:600;margin-bottom:10px}
+.sent{font-size:18px;line-height:1.5;margin:0 0 18px}
+.blank{display:inline-block;min-width:90px;min-height:1.2em;vertical-align:bottom;border-bottom:2.5px solid var(--navy);text-align:center;font-weight:700;color:var(--navy)}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.opt .l{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.bad .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;padding:13px;border-radius:12px;font-size:15px;line-height:1.45}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.big{font-size:40px;font-weight:800;text-align:center;color:var(--navy);margin:6px 0}
+.timer{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.timer i{display:block;height:100%;background:var(--ok);width:100%}
+.qword{font-size:32px;font-weight:800;text-align:center;color:var(--navy);margin:8px 0 4px}
+/* match */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{min-height:62px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;line-height:1.25;transition:all .2s}
+.tile.w{font-weight:700;color:var(--navy);font-size:16px}
+.tile.sel{border-color:var(--gold);background:#fdf3dc;box-shadow:0 0 0 2px var(--gold) inset}
+.tile.done{opacity:0;pointer-events:none;transform:scale(.9)}
+.tile.err{background:var(--badbg);border-color:var(--bad);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* results */
+.res h2{text-align:center;margin:0;color:var(--navy)}
+.res p{text-align:center;color:var(--soft);margin:6px 0 16px}
+.wl{list-style:none;padding:0;margin:0 0 6px}
+.wl li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.wl li b{color:var(--navy)}
+.wl li span{color:var(--soft)}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:24px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+// word|pos|synonyms|Türkçe|group (to keep near-synonyms out of the wrong options)|sentence with ___
+const RAW = `abate|v|lessen, subside|azalmak, dinmek|decrease|After three hours of heavy rain, the storm finally began to ___, and the streets slowly dried.
+acumen|n|sharp insight, keen judgment|keskin zekâ, sezgi|skill|Her business ___ helped turn a tiny shop into a successful company.
+adverse|adj|unfavorable, harmful|olumsuz, ters|harmful|The flight was delayed because of ___ weather conditions.
+advocate|v|support, champion|savunmak, desteklemek|support|The researchers ___ stricter limits on plastic use, arguing that the data clearly justify such a policy.
+allocate|v|distribute, set aside|tahsis etmek, ayırmak|allocate|The city council decided to ___ more money to public libraries next year.
+alleviate|v|relieve, ease|hafifletmek, rahatlatmak|ease|The new bus line was designed to ___ traffic congestion in the city center.
+ambiguous|adj|unclear, open to interpretation|belirsiz, muğlak|unclear|The ending of the film was so ___ that viewers argued for weeks about what had really happened.
+ambivalent|adj|having mixed feelings|kararsız, ikircikli|mixed|She felt ___ about moving abroad: excited by the opportunity but sad to leave her friends.
+ameliorate|v|improve, make better|iyileştirmek|ease|Volunteers worked to ___ living conditions in the village by repairing homes and roads.
+anecdote|n|short personal story|kısa öykü, anekdot|story|The speaker's funny ___ about her first day as a teacher made the whole audience laugh.
+anomaly|n|something unusual|anormallik, sıra dışı durum|unusual|The scientist could not explain the ___: one plant grew twice as fast as all the others.
+antithesis|n|exact opposite|tam zıttı|opposite|His calm, quiet personality is the ___ of his brother's loud, energetic nature.
+apathetic|adj|uninterested, indifferent|ilgisiz, umursamaz|apathetic|Many young people feel ___ about politics, so few of them vote.
+arbitrary|adj|random, without reason|keyfi, gelişigüzel|random|Students complained that the grading seemed ___, since similar answers received very different scores.
+ascertain|v|find out, determine|kesin olarak öğrenmek|find|Scientists ran several tests to ___ whether the water was safe to drink.
+assess|v|evaluate, judge|değerlendirmek|find|Engineers arrived to ___ the damage to the bridge after the earthquake.
+astute|adj|shrewd, sharp|zeki, keskin görüşlü|wise|The investor was so ___ that she noticed the company's potential long before anyone else did.
+attribute|v|credit, assign to a cause|atfetmek, bağlamak|attribute|Many historians ___ the empire's collapse to economic problems rather than military defeat.
+augment|v|increase, add to|artırmak, çoğaltmak|increase|To ___ her income, the artist began teaching weekend painting classes.
+austere|adj|plain, severe|sade, gösterişsiz|plain|The monk's room was ___, containing only a bed, a chair, and a single candle.
+aversion|n|strong dislike|hoşlanmama, tiksinti|dislike|Because of his ___ to crowds, he always shops early in the morning.
+benevolent|adj|kind, generous|iyiliksever, hayırsever|kind|The ___ donor paid for every student's school supplies without asking for anything in return.
+bias|n|prejudice, unfair preference|önyargı, taraflılık|bias|To avoid ___, the judges scored each essay without seeing the writers' names.
+camaraderie|n|friendship within a group|dostluk, arkadaşlık ruhu|empathy|The long training trips created a strong sense of ___ among the team members.
+candor|n|honesty, frankness|açık sözlülük, samimiyet|honesty|The interviewer appreciated the actor's ___ when he openly admitted his mistakes.
+circumvent|v|get around, avoid|atlatmak, etrafından dolaşmak|avoid|Some users found a clever way to ___ the website's security rules.
+cogent|adj|convincing|ikna edici|clear|Her argument was so ___ that even her strongest critics changed their minds.
+coherent|adj|logical, consistent|tutarlı, mantıklı|clear|After hours of discussion, the team's plan was finally ___ enough for everyone to follow.
+comprehensive|adj|complete, thorough|kapsamlı|complete|The guidebook is truly ___, covering everything from hotels to local history.
+conciliatory|adj|peacemaking, friendly|uzlaştırıcı, gönül alıcı|kind|Hoping to end the argument, she made ___ remarks and apologized for her mistake.
+concede|v|admit, accept reluctantly|(istemeyerek) kabul etmek|admit|Although she disagreed at first, she had to ___ that her opponent's argument was stronger.
+concise|adj|brief, to the point|kısa ve öz|brief|The instructions were ___: just three short sentences explained the whole process.
+consensus|n|general agreement|fikir birliği|agreement|The scientific ___ is that the climate is warming mainly because of human activity.
+construe|v|interpret|yorumlamak|interpret|It would be easy to ___ his short reply as rude, but he was simply very busy.
+contentious|adj|controversial|tartışmalı, çekişmeli|controversial|The plan to close the park was highly ___, sparking heated debates at every town meeting.
+corroborate|v|confirm, support with evidence|doğrulamak|confirm|Two independent witnesses were able to ___ the driver's account of the accident.
+criteria|n|standards for judging|ölçütler, kriterler|model|The judges explained the ___ they would use to score each project.
+curtail|v|cut back, limit|kısıtlamak, kısaltmak|limit|Because of budget cuts, the museum had to ___ its opening hours.
+cursory|adj|quick, superficial|üstünkörü|quick|His reading of the report was so ___ that he missed several important errors.
+dearth|n|lack, scarcity|kıtlık, yokluk|lack|The ___ of rainfall this year has left many rivers almost dry.
+debunk|v|expose as false|(yanlış inancı) çürütmek|disprove|The documentary set out to ___ the popular myth that we use only ten percent of our brains.
+deleterious|adj|harmful|zararlı|harmful|Studies show that lack of sleep has ___ effects on memory and concentration.
+delineate|v|describe precisely, outline|ayrıntılı tanımlamak|explain|The manager's memo was written to ___ each team member's duties so that no task was overlooked.
+deter|v|discourage, prevent|caydırmak, vazgeçirmek|prevent|Bright lights and security cameras are used to ___ thieves from entering the parking lot.
+diligent|adj|hard-working, careful|çalışkan, özenli|careful|Thanks to months of ___ study, Elif felt fully prepared for the exam.
+discern|v|perceive, detect|ayırt etmek, fark etmek|find|In the dim light, it was difficult to ___ the shape of the path ahead.
+discrepancy|n|inconsistency, difference|tutarsızlık, uyuşmazlık|difference|The accountant noticed the ___ between the receipts and the bank records and asked for an explanation.
+disparage|v|belittle, criticize|küçümsemek, kötülemek|criticize|Rather than ___ his rivals' work, the scientist praised their contributions to the field.
+disparate|adj|very different|birbirinden çok farklı|different|The book brings together ___ ideas from art, biology, and economics.
+dispel|v|drive away, eliminate|(şüphe, korku) gidermek|disprove|The company released its full financial report to ___ rumors that it was going bankrupt.
+dissent|n|disagreement|muhalefet, karşı görüş|agreement|Although most members supported the plan, there was some ___ among the younger members.
+disseminate|v|spread widely|yaymak|spread|The health ministry used social media to ___ information about the vaccine as quickly as possible.
+dogmatic|adj|rigidly certain|dogmatik, katı fikirli|rigid|A good scientist should not be ___; she must be willing to change her views when new evidence appears.
+dubious|adj|doubtful, questionable|şüpheli, kuşkulu|weak|Experts were ___ about the company's claim that its drink could cure any illness.
+eloquent|adj|expressive, well-spoken|etkili konuşan, belagatli|clear|The ___ speaker moved the audience to tears with her powerful words.
+elucidate|v|clarify, explain|açıklığa kavuşturmak|explain|The teacher drew a diagram to ___ the difficult concept for her confused students.
+empathy|n|understanding others' feelings|empati, duygudaşlık|empathy|Good doctors show ___ by imagining how their patients feel.
+empirical|adj|based on observation or experiment|deneye/gözleme dayalı|evidence|The theory sounded reasonable, but there was no ___ evidence to support it.
+emulate|v|imitate, copy|örnek almak, öykünmek|imitate|Many young players try to ___ the techniques of the champions they admire.
+ephemeral|adj|short-lived|geçici, kısa ömürlü|short|Fashion trends are often ___, popular one month and forgotten the next.
+esoteric|adj|understood by only a few|az kişinin anladığı|unclear|The lecture was too ___ for most listeners, who had never studied advanced physics.
+exacerbate|v|worsen|kötüleştirmek, şiddetlendirmek|worsen|Scratching a mosquito bite will only ___ the itching.
+foster|v|encourage, promote|teşvik etmek, geliştirmek|support|Group projects can ___ cooperation and communication among students.
+frugal|adj|thrifty, economical|tutumlu|wise|Being ___, my grandfather repaired his old shoes instead of buying new ones.
+hierarchy|n|ranked system|hiyerarşi, sıradüzen|model|In the company's ___, managers report to directors, who report to the CEO.
+hypocrisy|n|saying one thing, doing another|ikiyüzlülük|hypocrisy|Critics pointed out the ___ of a politician who praised public transport but drove everywhere himself.
+hypothetical|adj|imagined, supposed|varsayımsal|weak|The teacher's question was purely ___: What would happen if the Earth suddenly stopped spinning?
+implement|v|carry out, put into effect|uygulamak, hayata geçirmek|do|After months of planning, the school finally began to ___ its new recycling program.
+implicit|adj|implied, unstated|örtük, dolaylı|implicit|She never said it directly, but the warning in her tone was ___.
+indigenous|adj|native|yerli|innate|Kangaroos are ___ to Australia and are not found in the wild anywhere else.
+inhibit|v|restrain, hinder|engellemek, bastırmak|prevent|Cold temperatures ___ the growth of bacteria, which is why we keep food in the fridge.
+innate|adj|inborn, natural|doğuştan|innate|Some researchers believe that the ability to learn language is ___ in humans.
+innocuous|adj|harmless|zararsız|harmless|The question seemed ___, but it actually revealed a lot about his secret plans.
+judicious|adj|wise, sensible|sağduyulu, akıllıca|wise|Thanks to the ___ use of its small budget, the charity helped twice as many families as expected.
+lethargic|adj|sluggish, tired|uyuşuk, halsiz|apathetic|The heat made everyone feel ___, so we spent the whole afternoon resting.
+lucid|adj|clear, easy to understand|açık, anlaşılır|clear|Her explanation was so ___ that even the youngest students understood the complex topic.
+meager|adj|scanty, too small|yetersiz, kıt|plain|The ___ harvest left the farmers with barely enough food for the winter.
+meticulous|adj|very careful with details|titiz, çok dikkatli|careful|The ___ scientist checked every measurement three times before publishing her results.
+mitigate|v|lessen the severity of|(etkisini) hafifletmek|ease|Planting trees along the river can help ___ the damage caused by floods.
+mundane|adj|ordinary, dull|sıradan, gündelik|ordinary|After the excitement of the holiday, returning to ___ tasks like laundry felt dull.
+nascent|adj|just beginning|yeni ortaya çıkan, filizlenen|new|In the early 1990s, the internet was still ___, and few people had ever used it.
+novice|n|beginner|acemi, yeni başlayan|novice|The chess club welcomes every ___, so no experience is needed to join.
+nuance|n|subtle difference|ince fark, nüans|difference|Translators must pay attention to every ___ of meaning in the original text.
+obscure|adj|unclear, little known|belirsiz, az bilinen|unclear|The poem refers to a legend so ___ that even most historians have never heard of it.
+obsolete|adj|outdated, no longer used|eskimiş, modası geçmiş|old|With the rise of smartphones, paper maps have become nearly ___.
+ostentatious|adj|showy|gösterişli, şatafatlı|showy|Despite his wealth, he avoided ___ cars and lived in a simple house.
+paradigm|n|model, pattern|model, paradigma|model|The discovery completely changed the scientific ___, forcing researchers to see the universe in a new way.
+paradox|n|apparent contradiction|paradoks, çelişki|paradox|The ___ is that the more choices people have, the less satisfied they often feel.
+pervasive|adj|spreading throughout|her yere yayılmış|everywhere|The smell of fresh bread was ___, filling every room of the house.
+plausible|adj|believable, reasonable|akla yatkın, inandırıcı|clear|Her excuse was ___, so the teacher accepted it without question.
+plethora|n|abundance, excess|bolluk, fazlalık|lack|With the ___ of books on its shelves, from ancient history to modern science, the library has something for everyone.
+pragmatic|adj|practical, realistic|pratik, gerçekçi|wise|Instead of arguing about ideals, the mayor chose to be ___ and focused on what could actually be done.
+preclude|v|rule out, prevent|imkânsız kılmak|prevent|His knee injury did not ___ him from finishing the race, although he finished last.
+propensity|n|tendency|eğilim|tendency|Because of their natural ___ to sleep, cats spend most of the day resting.
+prowess|n|great skill|ustalık, maharet|skill|The young pianist's ___ amazed even experienced musicians.
+reconcile|v|bring into harmony|uzlaştırmak, bağdaştırmak|reconcile|The historian struggled to ___ the two very different accounts of the same battle.
+refute|v|disprove|çürütmek, yanlışlığını kanıtlamak|disprove|The new fossil evidence seemed to ___ the long-held theory, forcing scientists to rethink it.
+repudiate|v|reject, disown|reddetmek, kabul etmemek|disprove|After reviewing the new evidence, the scientist chose to ___ her earlier claim and admitted she had been wrong.
+resilient|adj|quick to recover, tough|dayanıklı, çabuk toparlanan|strong|The ___ community rebuilt its homes within a year of the earthquake.
+salient|adj|most noticeable, important|göze çarpan, en önemli|important|The summary highlights only the most ___ points so readers can grasp them quickly.
+speculative|adj|based on guesses|tahmine dayalı|weak|Without more data, any conclusions about the cause of the disease remain ___.
+superfluous|adj|unnecessary, extra|gereksiz, fazla|brief|The editor cut every ___ word so that the article would be shorter and clearer.
+tenuous|adj|weak, slight|zayıf, çürük|weak|The link between the two events is ___ at best; there is very little evidence connecting them.
+trite|adj|overused, unoriginal|basmakalıp, beylik|ordinary|The writer avoided ___ phrases like "once upon a time" and tried to sound original.
+ubiquitous|adj|found everywhere|her yerde bulunan|everywhere|Smartphones have become ___; it is hard to find a teenager without one.
+verbose|adj|wordy|gereksiz uzun, laf kalabalığı|brief|The essay was so ___ that it could have made the same point in half the words.
+vigilant|adj|watchful, alert|uyanık, tetikte|careful|Lifeguards must remain ___ at all times, watching the water for swimmers in trouble.
+wane|v|decrease, fade|azalmak, zayıflamak|decrease|As the novelty of the game wore off, the players' interest began to ___.
+zenith|n|highest point|doruk, zirve|peak|At the ___ of its power, the empire controlled much of Europe and Asia.`;
+
+const WORDS = RAW.trim().split("\n").map(l=>{const [w,p,s,t,g,c]=l.split("|");return {w,p,s,t,g,c};});
+const POS = {v:"verb",adj:"adjective",n:"noun"};
+const SETS = [];
+(function(){const n=5,size=Math.ceil(WORDS.length/n);for(let i=0;i<n;i++){const part=WORDS.slice(i*size,(i+1)*size);if(part.length)SETS.push({name:`Set ${i+1}`,range:`${part[0].w[0].toUpperCase()}–${part[part.length-1].w[0].toUpperCase()}`,words:part});}})();
+
+// storage (best effort)
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let review = new Set(store.get("satv_review",[]));
+const saveReview=()=>store.set("satv_review",[...review]);
+const addReview=w=>{review.add(w);saveReview()};
+const delReview=w=>{review.delete(w);saveReview()};
+
+let chosen = store.get("satv_set","all");
+const app = document.getElementById("app");
+const $ = (h)=>{app.innerHTML=h;window.scrollTo(0,0)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let timerId=null; const stopTimer=()=>{if(timerId){clearInterval(timerId);timerId=null}};
+
+function pool(){
+  if(chosen==="review"){const p=WORDS.filter(x=>review.has(x.w));return p.length?p:WORDS;}
+  if(chosen==="all")return WORDS;
+  return SETS[+chosen].words;
+}
+function poolName(){if(chosen==="review")return "My review list";if(chosen==="all")return "All words";return SETS[+chosen].name;}
+function distractors(item,n,field){
+  const c=shuffle(WORDS.filter(x=>x.w!==item.w&&x.p===item.p&&x.g!==item.g));
+  const out=[],seen=new Set([item[field]]);
+  for(const x of c){if(!seen.has(x[field])){out.push(x);seen.add(x[field])}if(out.length===n)break;}
+  return out;
+}
+const head=(t)=>`<header><span class="brand">PEV English · SAT</span><button onclick="home()">${t||"← Menu"}</button></header>`;
+
+// ---------- HOME ----------
+function home(){
+  stopTimer();
+  const chips=[`<button class="chip ${chosen==="all"?"on":""}" onclick="pick('all')">All (${WORDS.length})</button>`]
+    .concat(SETS.map((s,i)=>`<button class="chip ${chosen===String(i)?"on":""}" onclick="pick('${i}')">${s.name} · ${s.range}</button>`))
+    .concat([`<button class="chip ${chosen==="review"?"on":""}" onclick="pick('review')" ${review.size?"":"disabled"}>★ My review list (${review.size})</button>`]).join("");
+  $(`<header><span class="brand">PEV English · SAT</span><a href="../" style="color:var(--navy);font-weight:600;text-decoration:none;font-size:15px">← Practice Tests</a></header>
+  <h1>SAT Vocabulary Sprint</h1>
+  <p class="sub">${WORDS.length} high-frequency SAT words. Pick a set, then pick a game.</p>
+  <div class="label">1 · Choose words</div>
+  <div class="chips">${chips}</div>
+  <div class="label">2 · Choose a game</div>
+  <div class="modes">
+    <button class="mode" onclick="cards()"><div class="ic">🃏</div><div><b>Flashcards</b><span>Learn first: synonym, Türkçe anlam, example sentence.</span></div></button>
+    <button class="mode" onclick="match()"><div class="ic">🔗</div><div><b>Synonym Match</b><span>Tap a word, then its synonym. Beat the clock!</span></div></button>
+    <button class="mode" onclick="sat()"><div class="ic">📝</div><div><b>SAT Words in Context</b><span>Real Digital SAT style: complete the text.</span></div></button>
+    <button class="mode" onclick="quick()"><div class="ic">⚡</div><div><b>Speed Quiz</b><span>8 seconds per word. How high can you score?</span></div></button>
+  </div>
+  <p class="note">Words you miss are saved to ★ My review list on this phone.<br>Good luck tomorrow! 🍀</p>`);
+}
+function pick(v){chosen=v;store.set("satv_set",v);home();}
+
+// ---------- FLASHCARDS ----------
+function cards(){
+  let deck=shuffle(pool()), known=0, total=deck.length;
+  function show(){
+    if(!deck.length) return result("Flashcards",`You know all ${total} words! 🎉`,"",[],cards);
+    const x=deck[0];
+    $(`${head()}<div class="meta"><span>🃏 ${poolName()}</span><span>${known}/${total} known</span></div>
+    <div class="bar"><i style="width:${known/total*100}%"></i></div>
+    <div class="flip" id="fc" onclick="this.classList.toggle('f')"><div class="in">
+      <div class="face"><div class="word">${x.w}</div><div class="pos">${POS[x.p]}</div><div class="hint">Tap to flip</div></div>
+      <div class="face back"><h3>${x.w} <span class="pos">(${POS[x.p]})</span></h3>
+        <div class="kv"><small>Synonyms</small><div>${x.s}</div></div>
+        <div class="kv"><small>Türkçe</small><div>${x.t}</div></div>
+        <div class="ex">${esc(x.c).replace("___",`<b>${x.w}</b>`)}</div></div>
+    </div></div>
+    <div class="row"><button class="btn no" onclick="again()">↻ Again</button><button class="btn yes" onclick="got()">✓ I know it</button></div>`);
+  }
+  window.again=()=>{const x=deck.shift();addReview(x.w);deck.splice(Math.min(3,deck.length),0,x);show();};
+  window.got=()=>{const x=deck.shift();delReview(x.w);known++;show();};
+  show();
+}
+
+// ---------- MATCH ----------
+function match(){
+  const all=shuffle(pool()); let r=0, rounds=[], miss=0, missed=new Set(), t0=Date.now();
+  for(let i=0;i<all.length;i+=5){
+    // avoid two words with same group in a round (similar synonyms)
+    rounds.push(all.slice(i,i+5));
+  }
+  if(rounds.length>1&&rounds[rounds.length-1].length<3){const last=rounds.pop();rounds[rounds.length-1].push(...last);}
+  function show(){
+    if(r>=rounds.length){stopTimer();const sec=Math.round((Date.now()-t0)/1000);
+      return result("Synonym Match",`${all.length} pairs in ${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`,`${miss} mistake${miss===1?"":"s"}`,[...missed].map(w=>WORDS.find(x=>x.w===w)),match);}
+    const set=rounds[r]; let left=set.length, selW=null, selS=null;
+    const L=shuffle(set), R=shuffle(set);
+    let tiles="";
+    for(let i=0;i<L.length;i++){
+      tiles+=`<button class="tile w" data-k="${L[i].w}" data-side="w">${L[i].w}</button><button class="tile" data-k="${R[i].w}" data-side="s">${R[i].s}</button>`;
+    }
+    $(`${head()}<div class="meta"><span>🔗 Round ${r+1}/${rounds.length}</span><span id="clk">0:00</span></div>
+    <div class="bar"><i style="width:${r/rounds.length*100}%"></i></div>
+    <div class="mgrid">${tiles}</div>
+    <p class="note">Mistakes: <b id="mc">${miss}</b></p>`);
+    stopTimer(); const clk=document.getElementById("clk");
+    timerId=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);clk.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`},500);
+    app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{
+      const side=b.dataset.side;
+      if(side==="w"){if(selW)selW.classList.remove("sel");selW=b;}else{if(selS)selS.classList.remove("sel");selS=b;}
+      b.classList.add("sel");
+      if(selW&&selS){
+        const a=selW,c=selS;selW=selS=null;
+        if(a.dataset.k===c.dataset.k){a.classList.add("done");c.classList.add("done");left--;if(!left)setTimeout(()=>{r++;show()},350);}
+        else{miss++;missed.add(a.dataset.k);addReview(a.dataset.k);document.getElementById("mc").textContent=miss;
+          [a,c].forEach(e=>{e.classList.remove("sel");e.classList.add("err");setTimeout(()=>e.classList.remove("err"),400)});}
+      }
+    });
+  }
+  show();
+}
+
+// ---------- SAT WORDS IN CONTEXT ----------
+function sat(){
+  const qs=shuffle(pool()).slice(0,10); let i=0, score=0, wrong=[];
+  function show(){
+    if(i>=qs.length) return result("SAT Words in Context",`${score} / ${qs.length}`,score===qs.length?"Perfect! 🌟":score>=7?"Great job! 👏":"Review the words below and try again 💪",wrong,sat);
+    const x=qs[i]; const opts=shuffle([x,...distractors(x,3,"w")]);
+    $(`${head()}<div class="meta"><span>📝 Question ${i+1}/${qs.length}</span><span>✓ ${score}</span></div>
+    <div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+    <div class="panel"><div class="stem">Which choice completes the text with the most logical and precise word?</div>
+    <p class="sent">${esc(x.c).replace("___",'<span class="blank" id="bl"></span>')}</p>
+    <div class="opts">${opts.map((o,k)=>`<button class="opt" data-w="${o.w}"><span class="l">${"ABCD"[k]}</span>${o.w}</button>`).join("")}</div>
+    <div id="fb"></div></div>`);
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const right=b.dataset.w===x.w;
+      app.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.w===x.w)o.classList.add("ok")});
+      document.getElementById("bl").textContent=x.w;
+      if(right)score++;else{b.classList.add("bad");wrong.push(x);addReview(x.w);}
+      const pick=WORDS.find(o=>o.w===b.dataset.w);
+      document.getElementById("fb").innerHTML=`<div class="fb ${right?"ok":"bad"}">${right?"✅ Correct!":"❌ Not quite."} <b>${x.w}</b> = ${x.s} <i>(${x.t})</i>${right?"":`<br><span style="color:var(--soft)">${pick.w} = ${pick.s} (${pick.t})</span>`}</div>
+      <button class="btn main" style="margin-top:12px" onclick="nx()">${i+1<qs.length?"Next →":"See results"}</button>`;
+    });
+  }
+  window.nx=()=>{i++;show();};
+  show();
+}
+
+// ---------- SPEED QUIZ ----------
+function quick(){
+  const qs=shuffle(pool()).slice(0,15); let i=0, pts=0, streak=0, best=store.get("satv_best",0), wrong=[], correct=0;
+  const LIMIT=8000;
+  function show(){
+    stopTimer();
+    if(i>=qs.length){let nb="";if(pts>best){best=pts;store.set("satv_best",pts);nb=" · 🏆 New best!";}
+      return result("Speed Quiz",`${pts} points`,`${correct}/${qs.length} correct · Best: ${best}${nb}`,wrong,quick);}
+    const x=qs[i]; const opts=shuffle([x,...distractors(x,3,"t")]); const start=Date.now(); let done=false;
+    $(`${head()}<div class="meta"><span>⚡ ${i+1}/${qs.length}</span><span>${pts} pts ${streak>1?"· 🔥"+streak:""}</span></div>
+    <div class="timer"><i id="tb"></i></div>
+    <div class="qword">${x.w}</div><div class="pos" style="text-align:center;margin-bottom:18px">${POS[x.p]} · Türkçe anlamı?</div>
+    <div class="opts">${opts.map((o,k)=>`<button class="opt" data-w="${o.w}"><span class="l">${"ABCD"[k]}</span>${o.t}</button>`).join("")}</div>
+    <div id="fb"></div>`);
+    const tb=document.getElementById("tb");
+    function finish(btn){
+      if(done)return;done=true;stopTimer();
+      const ok=btn&&btn.dataset.w===x.w;
+      app.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.w===x.w)o.classList.add("ok")});
+      if(ok){const left=Math.max(0,LIMIT-(Date.now()-start));streak++;correct++;pts+=100+Math.round(left/LIMIT*100)+(streak>2?25:0);}
+      else{streak=0;wrong.push(x);addReview(x.w);if(btn)btn.classList.add("bad");}
+      document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?"✅":btn?"❌":"⏰ Time's up!"} <b>${x.w}</b> = ${x.s}</div>`;
+      setTimeout(()=>{i++;show()},ok?900:1700);
+    }
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>finish(b));
+    timerId=setInterval(()=>{const f=1-(Date.now()-start)/LIMIT;tb.style.width=Math.max(0,f*100)+"%";tb.style.background=f<.3?"var(--bad)":f<.6?"var(--gold)":"var(--ok)";if(f<=0)finish(null);},50);
+  }
+  show();
+}
+
+// ---------- RESULTS ----------
+function result(title,big,sub,list,again){
+  stopTimer();
+  const uniq=[...new Map(list.map(x=>[x.w,x])).values()];
+  $(`${head()}<div class="panel res"><h2>${title}</h2><div class="big">${big}</div><p>${sub}</p>
+  ${uniq.length?`<div class="label" style="margin-top:0">Words to review (added to ★ list)</div><ul class="wl">${uniq.map(x=>`<li><b>${x.w}</b> – ${x.s} <span>· ${x.t}</span></li>`).join("")}</ul>`:""}
+  <div class="row"><button class="btn ghost" onclick="home()">Menu</button><button class="btn main" id="ag">Play again</button></div></div>`);
+  document.getElementById("ag").onclick=again;
+}
+home();
+</script>
+</body>
+</html>
